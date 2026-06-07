@@ -1,0 +1,53 @@
+name: Marketplace L-Suba CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [22.x]
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install Auth Service
+        run: |
+          cd services/auth-service
+          npm install
+
+      - name: Install User Service
+        run: |
+          cd services/user-service
+          npm install
+
+      - name: Install Product Service
+        run: |
+          cd services/product-service
+          npm install
+
+      - name: Install API Gateway
+        run: |
+          cd api-gateway
+          npm install
+
+      - name: CI Validation Completed
+        run: echo "Marketplace L-Suba pipeline ejecutado correctamente"
